@@ -1,0 +1,28 @@
+// =============================================================================
+// Variables
+// =============================================================================
+
+// Breakpoints
+$bp-sm:  480px;
+$bp-md:  768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Colors
+$color-primary:         #2563eb;
+$color-primary-dark:    #1d4ed8;
+$color-text:            #111827;
+$color-text-secondary:  #6b7280;
+$color-bg:              #ffffff;
+$color-bg-subtle:       #f9fafb;
+$color-border:          #e5e7eb;
+$color-border-strong:   #d1d5db;
+
+// Typography
+$font-sans:        'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+$font-size-base:   16px;
+$line-height-base: 1.6;
+
+// Layout
+$max-width:       1200px;
+$section-padding: 80px;

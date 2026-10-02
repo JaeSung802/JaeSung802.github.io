@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO: 브랜드명 | 핵심 직무 형식 -->
+    <title>한재성 | 웹퍼블리셔 포트폴리오</title>
+    <meta
+      name="description"
+      content="삼성닷컴, Galaxy Campus, Unpacked 등 글로벌 웹사이트 운영 경험을 보유한 9년차 웹퍼블리셔 한재성의 포트폴리오입니다. 웹 표준, 접근성, SEO, 반응형 UI 구현을 지향합니다."
+    />
+
+    <!-- Open Graph: SNS 공유 미리보기 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="한재성 | 웹퍼블리셔 포트폴리오" />
+    <meta
+      property="og:description"
+      content="프로젝트 운영과 협업에 강한 9년차 웹퍼블리셔. 웹 표준, 접근성, SEO를 고려한 반응형 UI 구현."
+    />
+    <meta property="og:image" content="/images/og-image.png" />
+
+    <link rel="icon" href="/favicon/favicon.ico" />
+
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+
+  <body>
+    <!-- 키보드 사용자를 위한 본문 바로가기 -->
+    <a href="#main" class="skip-link">본문 바로가기</a>
+
+    <!-- =====================================================
+         Header
+    ====================================================== -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <!-- 사이트명: h1은 Hero 핵심 문구에 사용하므로 p 태그로 처리 -->
+        <p class="site-logo">
+          <a href="/">Han JaeSung</a>
+        </p>
+
+        <!-- nav + aria-label: 페이지 내 nav가 여러 개일 때도 구분 가능 -->
+        <nav class="gnb" aria-label="주요 메뉴">
+          <ul class="gnb__list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#career">Career</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <!-- =====================================================
+           1. Hero
+      ====================================================== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="section-inner">
+          <!-- TODO: 히어로 배경 이미지 또는 프로필 사진 자리 -->
+          <!-- <img src="/images/hero-profile.jpg" alt="한재성 프로필 사진" width="400" height="400"> -->
+
+          <p class="hero__label">Project-driven Web Publisher</p>
+          <!-- h1: 페이지당 단 하나, 이 페이지의 핵심 주제를 나타냄 -->
+          <h1 id="hero-title" class="hero__title">
+            프로젝트 운영과 협업에 강한<br />
+            9년차 웹퍼블리셔입니다.
+          </h1>
+          <p class="hero__desc">
+            삼성닷컴, Galaxy Campus, Unpacked, 글로벌 웹사이트 운영 경험을 바탕으로
+            웹 표준과 접근성, SEO를 고려한 반응형 UI를 구현합니다.
+          </p>
+          <div class="hero__actions">
+            <!-- 섹션 이동이므로 button이 아닌 a 태그 사용 -->
+            <a href="#projects" class="btn btn--primary">프로젝트 보기</a>
+            <a href="#career" class="btn btn--secondary">경력 보기</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           2. About
+      ====================================================== -->
+      <section id="about" class="about section" aria-labelledby="about-title">
+        <div class="section-inner">
+          <h2 id="about-title" class="section-title">About</h2>
+          <div class="about__body">
+            <!-- TODO: 프로필 사진 자리 -->
+            <!-- <img src="/images/profile.jpg" alt="한재성 프로필 사진" width="240" height="240"> -->
+
+            <div class="about__text">
+              <p>
+                안녕하세요. 9년 8개월 경력의 웹퍼블리셔 한재성입니다.
+              </p>
+              <p>
+                삼성닷컴, Galaxy Campus, Unpacked, 글로벌 웹사이트 운영 프로젝트를 경험하며
+                기획, 디자인, 개발, QA, 운영까지 이어지는 실무 흐름 안에서
+                안정적인 퍼블리싱과 협업 중심의 프로젝트 진행을 담당해왔습니다.
+              </p>
+              <p>
+                HTML, Sass, Vanilla JavaScript를 기반으로 웹 표준, 접근성, SEO, 반응형 UI를
+                고려한 유지보수 가능한 화면 구조를 지향합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           3. Career
+      ====================================================== -->
+      <section id="career" class="career section" aria-labelledby="career-title">
+        <div class="section-inner">
+          <h2 id="career-title" class="section-title">Career</h2>
+          <ul class="career__list">
+
+            <li class="career__item">
+              <!-- article: 다른 문맥에서도 독립적으로 읽힐 수 있는 경력 단위 -->
+              <article aria-labelledby="career-bst">
+                <div class="career__header">
+                  <h3 id="career-bst" class="career__company">비스톤스</h3>
+                  <p class="career__period">
+                    <time datetime="2020-08">2020.08</time>
+                    <span class="sr-only">부터</span>
+                    <span aria-hidden="true"> – </span>
+                    현재
+                  </p>
+                </div>
+                <p class="career__role">UI/UX 개발팀 · 선임연구원 / Cell Leader</p>
+                <ul class="career__tasks">
+                  <li>삼성 e스토어 그룹 연간 운영 — 프로모션 페이지 퍼블리싱 및 운영 관리</li>
+                  <li>Galaxy Campus, 삼성닷컴 프로모션 UI 구현 및 유지보수</li>
+                  <li>Unpacked 글로벌 이벤트 페이지 제작 참여</li>
+                  <li>AEM(Adobe Experience Manager) 기반 운영형 페이지 퍼블리싱</li>
+                  <li>팀 내 퍼블리싱 가이드 정립 및 코드 리뷰 주도</li>
+                </ul>
+              </article>
+            </li>
+
+            <li class="career__item">
+              <article aria-labelledby="career-eluo">
+                <div class="career__header">
+                  <h3 id="career-eluo" class="career__company">엘루오씨앤씨</h3>
+                  <p class="career__period">
+                    <time datetime="2017-04">2017.04</time>
+                    <span class="sr-only">부터</span>
+                    <span aria-hidden="true"> – </span>
+                    <time datetime="2020-07">2020.07</time>
+                  </p>
+                </div>
+                <p class="career__role">R&amp;D본부 퍼블리싱팀 · 주임/계장</p>
+                <ul class="career__tasks">
+                  <li>GRO6 글로벌 웹사이트 구축 — 다국어 반응형 퍼블리싱</li>
+                  <li>다수 기업 웹사이트 및 이벤트 페이지 제작</li>
+                  <li>Sass 기반 CSS 아키텍처 설계 및 그누보드 연동 퍼블리싱</li>
+                </ul>
+              </article>
+            </li>
+
+            <li class="career__item">
+              <article aria-labelledby="career-winnie">
+                <div class="career__header">
+                  <h3 id="career-winnie" class="career__company">위니웍스</h3>
+                  <p class="career__period">
+                    <time datetime="2015-09">2015.09</time>
+                    <span class="sr-only">부터</span>
+                    <span aria-hidden="true"> – </span>
+                    <time datetime="2016-11">2016.11</time>
+                  </p>
+                </div>
+                <p class="career__role">개발부 · 웹퍼블리셔</p>
+                <ul class="career__tasks">
+                  <li>기업 웹사이트 및 쇼핑몰 UI 퍼블리싱</li>
+                  <li>HTML, CSS, jQuery 기반 인터랙티브 UI 구현</li>
+                </ul>
+              </article>
+            </li>
+
+          </ul>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           4. Core Strength
+      ====================================================== -->
+      <section id="core-strength" class="core-strength section" aria-labelledby="strength-title">
+        <div class="section-inner">
+          <h2 id="strength-title" class="section-title">Core Strength</h2>
+          <ul class="strength__list">
+
+            <li class="strength__item">
+              <h3 class="strength__name">Project Operation</h3>
+              <p class="strength__desc">
+                대규모 프로모션과 운영형 페이지를 안정적으로 관리한 경험
+              </p>
+            </li>
+
+            <li class="strength__item">
+              <h3 class="strength__name">Collaboration</h3>
+              <p class="strength__desc">
+                기획자, 디자이너, 개발자, 클라이언트와의 커뮤니케이션 경험
+              </p>
+            </li>
+
+            <li class="strength__item">
+              <h3 class="strength__name">Accessibility &amp; SEO</h3>
+              <p class="strength__desc">
+                웹 표준, 접근성, SEO를 고려한 시맨틱 마크업
+              </p>
+            </li>
+
+            <li class="strength__item">
+              <h3 class="strength__name">Maintainable UI</h3>
+              <p class="strength__desc">
+                Sass 구조화와 재사용 가능한 UI 패턴 설계
+              </p>
+            </li>
+
+          </ul>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           5. Skills
+      ====================================================== -->
+      <section id="skills" class="skills section" aria-labelledby="skills-title">
+        <div class="section-inner">
+          <h2 id="skills-title" class="section-title">Skills</h2>
+          <ul class="skills__list">
+
+            <li class="skills__item">
+              <h3 class="skills__category">Markup</h3>
+              <ul class="tag-list" aria-label="마크업 기술">
+                <li><span class="tag">HTML5</span></li>
+                <li><span class="tag">Semantic Markup</span></li>
+                <li><span class="tag">Accessibility Markup</span></li>
+                <li><span class="tag">SEO Markup</span></li>
+              </ul>
+            </li>
+
+            <li class="skills__item">
+              <h3 class="skills__category">Styling</h3>
+              <ul class="tag-list" aria-label="스타일링 기술">
+                <li><span class="tag">CSS3</span></li>
+                <li><span class="tag">Sass</span></li>
+                <li><span class="tag">SCSS</span></li>
+                <li><span class="tag">Responsive Web</span></li>
+                <li><span class="tag">Cross Browsing</span></li>
+              </ul>
+            </li>
+
+            <li class="skills__item">
+              <h3 class="skills__category">JavaScript</h3>
+              <ul class="tag-list" aria-label="자바스크립트 기술">
+                <li><span class="tag">Vanilla JavaScript</span></li>
+                <li><span class="tag">jQuery</span></li>
+                <li><span class="tag">DOM</span></li>
+                <li><span class="tag">Event</span></li>
+                <li><span class="tag">Module</span></li>
+              </ul>
+            </li>
+
+            <li class="skills__item">
+              <h3 class="skills__category">Library</h3>
+              <ul class="tag-list" aria-label="라이브러리">
+                <li><span class="tag">Swiper</span></li>
+                <li><span class="tag">GSAP</span></li>
+                <li><span class="tag">TweenMax</span></li>
+              </ul>
+            </li>
+
+            <li class="skills__item">
+              <h3 class="skills__category">CMS &amp; Operation</h3>
+              <ul class="tag-list" aria-label="CMS 및 운영">
+                <li><span class="tag">AEM</span></li>
+                <li><span class="tag">그누보드</span></li>
+                <li><span class="tag">운영형 프로모션 페이지</span></li>
+              </ul>
+            </li>
+
+            <li class="skills__item">
+              <h3 class="skills__category">Tools</h3>
+              <ul class="tag-list" aria-label="개발 도구">
+                <li><span class="tag">GitHub</span></li>
+                <li><span class="tag">SVN</span></li>
+                <li><span class="tag">JIRA</span></li>
+                <li><span class="tag">Photoshop</span></li>
+                <li><span class="tag">XD</span></li>
+                <li><span class="tag">Figma</span></li>
+              </ul>
+            </li>
+
+            <li class="skills__item">
+              <h3 class="skills__category">Learning</h3>
+              <ul class="tag-list" aria-label="학습 중인 기술">
+                <li><span class="tag">React</span></li>
+                <li><span class="tag">TypeScript</span></li>
+              </ul>
+            </li>
+
+          </ul>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           6. Projects
+           카드는 src/js/modules/projects.js에서 렌더링
+      ====================================================== -->
+      <section id="projects" class="projects section" aria-labelledby="projects-title">
+        <div class="section-inner">
+          <h2 id="projects-title" class="section-title">Projects</h2>
+          <!-- 프로젝트 그룹/카드는 JS에서 동적으로 삽입 -->
+          <div data-project-list></div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           7. Work Process
+      ====================================================== -->
+      <section id="work-process" class="work-process section" aria-labelledby="process-title">
+        <div class="section-inner">
+          <h2 id="process-title" class="section-title">Work Process</h2>
+          <!-- ol: 단계 순서가 의미 있는 목록 -->
+          <ol class="process__list">
+            <li class="process__item">
+              <h3 class="process__step">요구사항 파악</h3>
+              <p class="process__desc">기획 의도와 디자인 가이드를 파악하고 구현 범위를 확인합니다.</p>
+            </li>
+            <li class="process__item">
+              <h3 class="process__step">구조 설계</h3>
+              <p class="process__desc">시맨틱 HTML 구조와 SCSS 컴포넌트 단위를 설계합니다.</p>
+            </li>
+            <li class="process__item">
+              <h3 class="process__step">UI 구현</h3>
+              <p class="process__desc">웹 표준, 접근성, SEO, 반응형을 고려하며 화면을 구현합니다.</p>
+            </li>
+            <li class="process__item">
+              <h3 class="process__step">QA 대응</h3>
+              <p class="process__desc">브라우저 호환성 테스트와 접근성 검증, 피드백을 반영합니다.</p>
+            </li>
+            <li class="process__item">
+              <h3 class="process__step">운영 개선</h3>
+              <p class="process__desc">운영 중 발생하는 이슈를 대응하고 구조를 지속 개선합니다.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           8. Contact
+      ====================================================== -->
+      <section id="contact" class="contact section" aria-labelledby="contact-title">
+        <div class="section-inner">
+          <h2 id="contact-title" class="section-title">Contact</h2>
+          <p class="contact__desc">협업이나 제안이 있으시면 편하게 연락해 주세요.</p>
+          <!-- address: 현재 문서 소유자(본인)의 연락처 정보에 사용하는 시맨틱 태그 -->
+          <address class="contact__info">
+            <ul class="contact__list">
+              <li>
+                <a href="mailto:your@email.com" class="contact__link">
+                  Email
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/username"
+                  class="contact__link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                  <span class="sr-only">(새 탭에서 열림)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://notion.so/username"
+                  class="contact__link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Notion Portfolio
+                  <span class="sr-only">(새 탭에서 열림)</span>
+                </a>
+              </li>
+              <li>
+                <!-- download 속성: 링크 클릭 시 파일 다운로드로 동작 -->
+                <a
+                  href="/files/resume.pdf"
+                  class="contact__link"
+                  download="한재성_이력서.pdf"
+                >
+                  Resume PDF
+                  <span class="sr-only">(파일 다운로드)</span>
+                </a>
+              </li>
+            </ul>
+          </address>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =====================================================
+         Footer
+    ====================================================== -->
+    <!-- =====================================================
+         Project Modal
+         role="dialog" + aria-modal + focus trap 적용
+    ====================================================== -->
+    <div class="project-modal" data-project-modal hidden>
+      <!-- 배경 클릭 시 닫힘 -->
+      <div class="project-modal__dimmed" data-modal-close></div>
+
+      <div
+        class="project-modal__content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-modal-title"
+        tabindex="-1"
+      >
+        <!-- 닫기 버튼: button 태그, 모달이 열릴 때 포커스 이동 대상 -->
+        <button type="button" class="project-modal__close" data-modal-close>
+          <span class="sr-only">모달 닫기</span>
+        </button>
+
+        <p class="project-modal__company" data-modal-company></p>
+        <!-- aria-labelledby 대상 -->
+        <h2 id="project-modal-title" class="project-modal__title" data-modal-title></h2>
+
+        <p class="project-modal__summary" data-modal-summary></p>
+
+        <dl class="project-modal__info">
+          <div>
+            <dt>프로젝트 유형</dt>
+            <dd data-modal-type></dd>
+          </div>
+          <div>
+            <dt>역할</dt>
+            <dd data-modal-role></dd>
+          </div>
+          <div>
+            <dt>사용 기술</dt>
+            <dd data-modal-tech></dd>
+          </div>
+        </dl>
+
+        <div class="project-modal__tasks">
+          <h3>주요 업무</h3>
+          <ul data-modal-tasks></ul>
+        </div>
+
+        <div class="project-modal__contribution">
+          <h3>기여 포인트</h3>
+          <p data-modal-contribution></p>
+        </div>
+
+        <!-- URL 없으면 JS에서 aria-disabled + tabindex="0" 처리 -->
+        <a
+          class="project-modal__link"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-modal-link
+        >
+          사이트 바로가기
+        </a>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="section-inner">
+        <p>© 2026 Han JaeSung. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

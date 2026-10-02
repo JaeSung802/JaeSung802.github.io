@@ -1,0 +1,28 @@
+// =============================================================================
+// main.scss — 전체 SCSS 진입점
+// Abstracts는 CSS를 출력하지 않으므로 각 파일에서 직접 @use로 불러옴
+// =============================================================================
+
+// Base
+@use 'base/reset';
+@use 'base/global';
+@use 'base/a11y';
+
+// Layout
+// @use 'layout/header';      // TODO
+// @use 'layout/footer';      // TODO
+
+// Sections
+// @use 'sections/hero';          // TODO
+// @use 'sections/about';         // TODO
+// @use 'sections/career';        // TODO
+// @use 'sections/core-strength'; // TODO
+@use 'sections/projects';
+// @use 'sections/work-process';  // TODO
+// @use 'sections/contact';       // TODO
+
+// Components
+@use 'components/button';
+@use 'components/card';
+@use 'components/tag';
+@use 'components/modal';

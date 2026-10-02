@@ -1,0 +1,223 @@
+// =============================================================================
+// Project Modal
+// =============================================================================
+
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+// body 스크롤 잠금
+body.is-modal-open {
+  overflow: hidden;
+}
+
+// 모달 래퍼 (fixed 전체 화면)
+.project-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// 반투명 배경 (클릭 시 닫힘)
+.project-modal__dimmed {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+// 모달 본문
+.project-modal__content {
+  position: relative;
+  z-index: 1;
+  width: min(640px, calc(100vw - 40px));
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  background: v.$color-bg;
+  border-radius: 14px;
+  padding: 40px;
+
+  // 프로그래밍 방식 focus 시 outline 제거 (닫기 버튼에서 처리)
+  &:focus {
+    outline: none;
+  }
+
+  @include m.respond-to(sm) {
+    padding: 28px 20px;
+    border-radius: 10px;
+  }
+}
+
+// 닫기 버튼
+.project-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid v.$color-border;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+
+  // X 아이콘 (CSS로 구현)
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 1.5px;
+    background: v.$color-text;
+  }
+
+  &::before { transform: rotate(45deg); }
+  &::after  { transform: rotate(-45deg); }
+
+  &:hover {
+    border-color: v.$color-text;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-primary;
+    outline-offset: 2px;
+  }
+}
+
+// 회사명 (모달 제목 위 작은 레이블)
+.project-modal__company {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: v.$color-primary;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+// 모달 제목 (aria-labelledby 대상)
+.project-modal__title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: v.$color-text;
+  line-height: 1.35;
+  margin-bottom: 12px;
+  padding-right: 32px; // 닫기 버튼과 겹치지 않도록
+}
+
+// 요약 설명
+.project-modal__summary {
+  font-size: 0.9375rem;
+  color: v.$color-text-secondary;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+// 정보 테이블 (유형 / 역할 / 기술)
+.project-modal__info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: v.$color-bg-subtle;
+  border: 1px solid v.$color-border;
+  border-radius: 8px;
+  margin-bottom: 28px;
+
+  > div {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+
+  dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: v.$color-text-secondary;
+    min-width: 72px;
+    flex-shrink: 0;
+  }
+
+  dd {
+    font-size: 0.875rem;
+    color: v.$color-text;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+
+// 주요 업무 / 기여 포인트 공통
+.project-modal__tasks,
+.project-modal__contribution {
+  margin-bottom: 24px;
+
+  h3 {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: v.$color-text-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+}
+
+.project-modal__tasks ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 18px;
+  list-style: disc;
+
+  li {
+    font-size: 0.9375rem;
+    color: v.$color-text;
+    line-height: 1.6;
+  }
+}
+
+.project-modal__contribution p {
+  font-size: 0.9375rem;
+  color: v.$color-text;
+  line-height: 1.7;
+}
+
+// 사이트 바로가기 링크
+.project-modal__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: v.$color-primary;
+  color: #fff;
+  border-radius: 6px;
+  transition: background-color 0.15s;
+
+  &:hover {
+    background: v.$color-primary-dark;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-primary;
+    outline-offset: 2px;
+  }
+
+  // URL 없는 프로젝트
+  &.is-disabled {
+    background: v.$color-bg-subtle;
+    color: v.$color-text-secondary;
+    border: 1px solid v.$color-border;
+    cursor: default;
+    pointer-events: none;
+  }
+}

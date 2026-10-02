@@ -1,0 +1,63 @@
+// =============================================================================
+// Button
+// =============================================================================
+
+@use '../abstracts/variables' as v;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 22px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid v.$color-primary;
+    outline-offset: 2px;
+  }
+}
+
+// 채워진 버튼 (주요 CTA)
+.btn--primary {
+  background: v.$color-primary;
+  color: #fff;
+  border-color: v.$color-primary;
+
+  &:hover {
+    background: v.$color-primary-dark;
+    border-color: v.$color-primary-dark;
+  }
+}
+
+// 배경 없는 보조 버튼
+.btn--secondary {
+  background: transparent;
+  color: v.$color-primary;
+  border-color: v.$color-primary;
+
+  &:hover {
+    background: v.$color-primary;
+    color: #fff;
+  }
+}
+
+// 테두리만 있는 버튼
+.btn--outline {
+  background: transparent;
+  color: v.$color-text;
+  border-color: v.$color-border-strong;
+  font-size: 0.8125rem;
+  padding: 7px 14px;
+
+  &:hover {
+    border-color: v.$color-text;
+  }
+}

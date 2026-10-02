@@ -1,0 +1,42 @@
+// =============================================================================
+// Global
+// =============================================================================
+
+@use '../abstracts/variables' as v;
+
+:root {
+  --color-primary:        #{v.$color-primary};
+  --color-text:           #{v.$color-text};
+  --color-text-secondary: #{v.$color-text-secondary};
+  --color-bg:             #{v.$color-bg};
+  --color-border:         #{v.$color-border};
+
+  --font-sans:        #{v.$font-sans};
+  --font-size-base:   #{v.$font-size-base};
+  --line-height-base: #{v.$line-height-base};
+
+  --max-width:       #{v.$max-width};
+  --section-padding: #{v.$section-padding};
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.section-inner {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 40px;
+}
