@@ -40,15 +40,8 @@ select {
   font: inherit;
 }
 
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  overflow-wrap: break-word;
-}
+// word-break/overflow-wrap 기본값은 base/_global.scss의 body에서
+// 전역으로 상속 처리 (한글 단어 분리 방지 + 중복 선언 방지)
 
 ul,
 ol {

@@ -1,50 +1,89 @@
 // =============================================================================
-// Project Card
+// Project Card — Archive 전용. "기간 / 프로젝트명과 역할 / 상세 버튼" 3단 행(row).
+// 캡처가 있는 프로젝트와 타이포그래피 케이스 커버만 있는 프로젝트가 똑같은 텍스트 행으로
+// 보이도록 썸네일과 기술 태그는 목록에서 빼고 상세 모달에서만 노출한다.
 // =============================================================================
 
 @use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
 
 .project-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 24px;
+  width: 100%;
+  padding: 18px 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  transition: border-color 0.2s ease;
+
+  // 카드 전체가 클릭되는 구조가 아니므로(버튼만 클릭 가능) 과한 강조색 대신 중립 톤만 사용.
+  // 터치 기기에서 hover가 탭 이후 고정되는 현상을 막기 위해 hover 가능한 포인터에서만 적용
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: var(--color-border-strong);
+    }
+  }
+
+  // 768px 이하: 기간 → 제목/역할 → 버튼이 위에서 아래로 읽히는 세로형으로 전환
+  @include m.respond-to(md) {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+// Unpacked처럼 기간 문구가 길게 서술된 프로젝트가 있어 white-space:nowrap을 쓰면 고정폭
+// 컬럼을 넘어 제목/역할 위로 겹쳐 보인다(실제 브라우저 확인으로 발견). 항상 줄바꿈을 허용해
+// 컬럼 안에 자연스럽게 머물도록 한다.
+.project-card__period {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.project-card__body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 24px;
-  background: v.$color-bg;
-  border: 1px solid v.$color-border;
-  border-radius: 10px;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
-
-  &:hover {
-    border-color: v.$color-border-strong;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
-  }
+  gap: 4px;
+  min-width: 0;
 }
 
 .project-card__title {
   font-size: 0.9375rem;
   font-weight: 700;
-  color: v.$color-text;
+  color: var(--color-text);
   line-height: 1.4;
 }
 
-.project-card__type {
+// 연도(period)·프로젝트명(title)과 함께 한눈에 훑을 수 있도록 담당 역할을 같은 행에 노출
+.project-card__role {
   font-size: 0.8125rem;
-  color: v.$color-primary;
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--color-primary);
 }
 
-.project-card__period {
-  font-size: 0.75rem;
-  color: v.$color-text-secondary;
+.project-card__actions {
+  display: flex;
+  justify-self: end;
+
+  @include m.respond-to(md) {
+    justify-self: start;
+    margin-top: 8px;
+  }
 }
 
-.project-card__tags {
-  margin-top: 4px;
-  flex-wrap: wrap;
-}
-
-.project-card__btn {
-  margin-top: auto;
-  padding-top: 16px;
-  align-self: flex-start;
+// 상하 padding으로 버튼 높이/위치를 만들지 않고 inline-flex + min-height로 텍스트를
+// 정확히 중앙 정렬한다. 공통 .btn/.btn--outline 수정 대신 Project Archive 전용 선택자만 사용해
+// Header·Hero·Contact·모달의 다른 버튼에는 영향이 없다.
+.project-card [data-open-modal] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  line-height: 1.2;
+  white-space: nowrap;
 }

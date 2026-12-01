@@ -15,9 +15,19 @@
   padding: 3px 10px;
   font-size: 0.75rem;
   font-weight: 500;
-  color: v.$color-text-secondary;
-  background: v.$color-bg-subtle;
-  border: 1px solid v.$color-border;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 100px;
   white-space: nowrap;
+}
+
+// Archive 카드에서 기술 태그가 MAX_VISIBLE_TECH를 넘을 때 '+N'으로 축약 표시
+// (전체 목록은 모달의 사용 기술에서 확인 가능). 링크/버튼처럼 보이지 않도록
+// 포인트 컬러 대신 중립 톤 배지로 구분
+.tag--more {
+  color: var(--color-text-secondary);
+  background: var(--color-border);
+  border-color: var(--color-border);
+  font-weight: 600;
 }

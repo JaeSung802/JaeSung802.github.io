@@ -1,0 +1,80 @@
+// =============================================================================
+// Skills
+// =============================================================================
+
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.skills {
+  padding-block: v.$section-padding;
+  // Cool Surface — About(Warm Ivory)/Career(Surface)와 구분되는 섹션 리듬
+  background: var(--color-bg-blue-gray);
+}
+
+// Content형 머리말 — 각 그룹(skills__category)에 이미 01~03 번호가 있어 제목에 번호를 중복
+// 노출하지 않고, 제목/설명을 가로로 배치해 아래 리스트와 바로 이어지는 느낌을 준다.
+.skills .section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+
+  @include m.respond-to(md) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.skills .section-desc {
+  margin-top: 0;
+}
+
+.skills__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.skills__item {
+  padding-block: v.$gap-section-group;
+  border-top: 1px solid var(--color-border);
+
+  &:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+// 세 그룹 모두 동일한 색의 짧은 선 + 번호만 사용 — 그룹별 색상 차이를 주지 않아
+// 숙련도/우선순위로 오해되지 않도록 함
+.skills__category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 14px;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 16px;
+    border-radius: 2px;
+    background: var(--color-primary);
+  }
+}
+
+.skills__index {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.06em;
+}
+
+// group.context(선택 필드) — 각 기술 그룹을 실제로 사용한 업무 맥락을 태그 목록 위에 한 줄로 연결
+.skills__context {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+}

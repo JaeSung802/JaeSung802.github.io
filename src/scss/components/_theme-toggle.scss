@@ -1,0 +1,52 @@
+// =============================================================================
+// Theme Toggle — Light/Dark 전환
+// =============================================================================
+
+@use '../abstracts/variables' as v;
+
+.theme-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color v.$motion-fast v.$ease-out, background-color v.$motion-fast v.$ease-out;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: var(--color-primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.theme-toggle__icon {
+  font-size: 1.0625rem;
+  line-height: 1;
+  color: var(--color-ink);
+
+  &--sun {
+    display: none;
+  }
+}
+
+// Dark 테마가 활성화되면 아이콘을 뒤집어 "누르면 Light로 전환됨"을 시각적으로 암시
+:root[data-theme='dark'] .theme-toggle {
+  .theme-toggle__icon--moon {
+    display: none;
+  }
+
+  .theme-toggle__icon--sun {
+    display: block;
+  }
+}

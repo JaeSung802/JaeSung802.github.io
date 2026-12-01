@@ -4,12 +4,38 @@
 
 @use '../abstracts/variables' as v;
 
+// ── Light 테마(기본값) — Ivory/Sand 2단 배경 리듬 + Espresso/Brown 텍스트·포인트로
+// 통일한 팔레트. Main background(페이지 기본)와 Surface(헤더·카드·모달이 공유하는 교차 섹션
+// 배경)는 역할이 달라 별도 토큰으로 분리했지만, 더 이상 섹션마다 다른 색 계열을 쓰지 않는다.
 :root {
   --color-primary:        #{v.$color-primary};
+  --color-primary-dark:   #{v.$color-primary-dark};
+  --color-on-primary:     #{v.$color-on-primary};
   --color-text:           #{v.$color-text};
   --color-text-secondary: #{v.$color-text-secondary};
   --color-bg:             #{v.$color-bg};
+  --color-surface:        #{v.$color-surface};
+  --color-bg-subtle:      #{v.$color-bg-subtle};
+  --color-bg-blue-gray:   #{v.$color-bg-blue-gray};
+  --color-surface-sage:   #{v.$color-surface-sage};
+  --color-featured-surface: #{v.$color-featured-surface};
   --color-border:         #{v.$color-border};
+  --color-border-strong:  #{v.$color-border-strong};
+  // sticky Header 스크롤 시 backdrop-filter와 함께 쓰는 반투명 배경(Surface=Sand 기준, 라이트)
+  --color-bg-translucent: rgba(237, 228, 214, 0.86);
+
+  // Deep Section/Navy Soft/invert 텍스트/placeholder 전용 톤은 Contact·Footer 등 "항상 어두운"
+  // 섹션에 쓰이는 톤이라 두 테마에서 동일하게 유지된다(테마 전환으로 값이 바뀌지 않음).
+  --color-navy:      #{v.$color-navy};
+  --color-navy-soft: #{v.$color-navy-soft};
+  --color-text-invert:           #{v.$color-text-invert};
+  --color-text-invert-secondary: #{v.$color-text-invert-secondary};
+  --color-highlight-sand: #{v.$color-highlight-sand};
+  --color-accent-warm: #{v.$color-accent-warm};
+
+  // 밝은 배경 위에서 쓰는 "잉크" 톤 — 이제 본문 텍스트와 같은 값(Deep Section과는 분리됨).
+  // Dark에서만 밝은 색으로 뒤집혀 가독성을 유지한다.
+  --color-ink: #{v.$color-ink};
 
   --font-sans:        #{v.$font-sans};
   --font-size-base:   #{v.$font-size-base};
@@ -19,12 +45,58 @@
   --section-padding: #{v.$section-padding};
 }
 
+// ── Dark 테마 ───────────────────────────────────────────────
+// theme.js가 <html>에 data-theme="dark"를 설정하면 적용된다.
+// "밝은 섹션"(About/Career/Skills/Archive 등)의 배경·텍스트·보더만 뒤집고,
+// 원래부터 어두웠던 Deep Section(Hero/Contact/Footer 등)은 오히려 한층 더 짙게 만들어
+// 두 테마 모두에서 화면 리듬(밝은 섹션 vs 어두운 섹션)이 유지되게 한다.
+// Light의 Navy(블루 계열) 대신 같은 Espresso/Brown 팔레트의 더 짙고 더 밝은 변형만 쓴다.
+:root[data-theme='dark'] {
+  --color-primary:        #d9a066;
+  --color-primary-dark:   #c58a52;
+  // Dark에서는 Primary가 밝은 톤으로 뒤집히므로, 그 위의 글자는 반대로 짙은 Espresso여야 대비가 유지된다
+  --color-on-primary:     #241a12;
+  --color-text:           #f7f3eb;
+  --color-text-secondary: #b5a694;
+  --color-bg:             #1c140f;
+  --color-surface:        #241a12;
+  --color-bg-subtle:      #170f0b;
+  // Dark에서는 Cool/Sage를 따로 구분하지 않고 하나의 Alternate surface를 공유한다
+  --color-bg-blue-gray:   #2a1e15;
+  --color-surface-sage:   #2a1e15;
+  // Dark에는 별도 아이보리 톤이 없어 Surface와 동일한 값을 재사용한다
+  --color-featured-surface: #241a12;
+  --color-border:         #3e3024;
+  --color-border-strong:  #52402f;
+  --color-bg-translucent: rgba(28, 20, 15, 0.82);
+
+  --color-navy:      #140d09;
+  --color-navy-soft: #1b120c;
+
+  --color-ink: #f7f3eb;
+}
+
 body {
   font-family: var(--font-sans);
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
   color: var(--color-text);
   background-color: var(--color-bg);
+  transition: background-color v.$motion-base v.$ease-out, color v.$motion-base v.$ease-out;
+
+  // 한글 단어(예: "운영")가 글자 단위로 끊기지 않도록 전역 적용.
+  // word-break/overflow-wrap은 상속 속성이라 body에서 지정하면
+  // 모든 하위 텍스트에 자동 적용된다. URL·이메일처럼 공백 없는
+  // 긴 영문 문자열이 넘칠 수 있는 요소는 개별적으로 재정의한다.
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+// About/Career/Core Strength/Skills/Featured/Archive/Work Process/Contact가 공유하는 마커 클래스.
+// 테마 전환 시 배경·텍스트 색이 부드럽게 바뀌도록 공통 transition만 부여(레이아웃 규칙은 각 섹션 파일에 있음).
+.section {
+  transition: background-color v.$motion-base v.$ease-out, color v.$motion-base v.$ease-out,
+    border-color v.$motion-base v.$ease-out;
 }
 
 .section-inner {
@@ -34,9 +106,53 @@ body {
   padding-inline: 24px;
 }
 
+// GNB 5개 앵커(About/Career/Skills/Projects/Contact) 이동 시 sticky Header에
+// 제목이 가려지지 않도록 Header 실제 높이 + 약 20px 여유를 둠.
+// URL 해시 직접 진입, GNB 클릭(앵커 기본 동작) 모두에 동일하게 적용됨.
+#about,
+#career,
+#skills,
+#projects,
+#contact {
+  scroll-margin-top: v.$header-height + 20px;
+
+  @media (max-width: v.$bp-md) {
+    scroll-margin-top: v.$header-height-mobile + 20px;
+  }
+}
+
+// 섹션 공통 머리말 — 기본값은 제목+설명이 세로로 쌓이는 단순 블록.
+// 모든 섹션이 똑같이 보이지 않도록 Narrative(About/Career)/Content(Core Strength/Skills/Work Process)/
+// Project(Featured/Archive) 3개 유형이 각 섹션 파일에서 이 기본값을 덮어쓴다. Contact는 독자적인 중앙 정렬 유지.
+// 큰 저채도 장식 번호(section-eyebrow)는 Header GNB의 01~05 번호와 중복돼 전부 제거했다.
+.section-head {
+  margin-bottom: 40px;
+}
+
 .section-title {
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;
   color: var(--color-text);
-  margin-bottom: 40px;
+}
+
+.section-desc {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  max-width: 560px;
+}
+
+// 화면 진입 애니메이션 — scroll.js가 대상 요소에 .reveal을 추가한 뒤
+// IntersectionObserver로 .is-revealed를 부여한다.
+// Progressive Enhancement: html.js가 없으면(= JS 미실행/오류) 이 규칙 자체가
+// 전혀 적용되지 않아 콘텐츠가 처음부터 100% 노출 상태로 렌더링된다.
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity v.$motion-base v.$ease-out, transform v.$motion-base v.$ease-out;
+
+  &.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

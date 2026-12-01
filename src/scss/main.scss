@@ -9,20 +9,25 @@
 @use 'base/a11y';
 
 // Layout
-// @use 'layout/header';      // TODO
-// @use 'layout/footer';      // TODO
+@use 'layout/header';
+@use 'layout/footer';
 
 // Sections
-// @use 'sections/hero';          // TODO
-// @use 'sections/about';         // TODO
-// @use 'sections/career';        // TODO
-// @use 'sections/core-strength'; // TODO
-@use 'sections/projects';
-// @use 'sections/work-process';  // TODO
-// @use 'sections/contact';       // TODO
+@use 'sections/hero';
+@use 'sections/about';
+@use 'sections/career';
+@use 'sections/core-strength';
+@use 'sections/skills';
+@use 'sections/featured-projects';
+@use 'sections/project-archive';
+@use 'sections/work-process';
+@use 'sections/contact';
 
 // Components
 @use 'components/button';
 @use 'components/card';
 @use 'components/tag';
 @use 'components/modal';
+@use 'components/back-to-top';
+@use 'components/theme-toggle';
+@use 'components/thumbnail';

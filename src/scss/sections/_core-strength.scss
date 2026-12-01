@@ -1,0 +1,77 @@
+// =============================================================================
+// Core Strength
+// =============================================================================
+
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.core-strength {
+  padding-block: v.$section-padding;
+  // Pale Sand/Warm Ivory — 더 이상 짙은 Navy 섹션이 아니라 About과 같은 계열의 밝은 섹션으로 전환
+  background: var(--color-bg);
+}
+
+// Content형 머리말 — 항목(strength__item)에 이미 01~04 번호가 있어 제목에 번호를 중복 노출하지
+// 않고, 제목/설명을 가로로 배치해 리스트 콘텐츠와 바로 이어지는 느낌을 준다.
+.core-strength .section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+
+  @include m.respond-to(md) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.core-strength .section-desc {
+  margin-top: 0;
+}
+
+.strength__list {
+  counter-reset: strength-step;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+
+  @include m.respond-to(lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.respond-to(md) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.strength__item {
+  counter-increment: strength-step;
+  padding-top: 20px;
+  // 밝은 배경으로 바뀌어 대비가 충분한 Primary Blue를 사용(기존 다크 전용 라이트블루는 제거)
+  border-top: 3px solid var(--color-primary);
+
+  &::before {
+    content: counter(strength-step, decimal-leading-zero);
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+}
+
+.strength__name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 10px;
+}
+
+.strength__desc {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,133 @@
+// =============================================================================
+// Project Archive — 전체 프로젝트 회사별 그룹/그리드 + 필터
+// =============================================================================
+
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+// Featured Projects(Sage Surface)와 인접해도 구분되도록 Surface 배경 + 상단 구분선
+.project-archive {
+  padding-block: v.$section-padding;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+// Project형 머리말 — 필터·개수 안내와 바로 이어지도록 여백을 좁히고 제목을 작게 유지
+.project-archive .section-head {
+  margin-bottom: 20px;
+}
+
+.project-archive .section-title {
+  font-size: 1.25rem;
+}
+
+// 전체 개수 요약 (필터 변경 시 JS가 텍스트 갱신)
+.project-archive__summary {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 24px;
+}
+
+// 회사 필터
+.project-archive__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+// 기술 태그(.tag, 알약형)와 역할이 다른 "제어" 요소라 같은 캡슐 모양 대신 버튼 계열의
+// 사각형에 가까운 모서리(6px)를 사용해 구분한다.
+.filter-btn {
+  padding: 8px 18px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color v.$motion-fast v.$ease-out, color v.$motion-fast v.$ease-out,
+    background-color v.$motion-fast v.$ease-out;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  // 필터의 active 상태만 Brown accent 사용(그 외 일반 상태는 중립 톤 유지)
+  &[aria-pressed='true'] {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+}
+
+// 회사별 그룹 — 필터 구분선 바로 아래에 오는 첫 그룹은 추가 여백/구분선 없이 바로 시작
+.project-group {
+  &:not(:first-child) {
+    padding-top: 28px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  &:not(:last-child) {
+    margin-bottom: 28px;
+  }
+}
+
+.project-group__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 20px;
+}
+
+.project-group__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.project-group__meta {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+// 카드 그리드 → 연도·프로젝트명·역할을 빠르게 훑을 수 있는 1열 행(row) 목록으로 전환.
+// 과거 3열 박스 그리드 대신 전체 폭 행이 세로로 쌓이는 구조(각 행이 .project-card).
+.project-card-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  > li {
+    display: flex;
+    min-width: 0;
+  }
+}
+
+// 필터 변경 후 새 카드 목록만 짧게 fade-in(180~240ms, grid 배치·카드 높이에는 영향 없음)
+.project-card-list.is-filtering {
+  animation: project-archive-fade-in 220ms v.$ease-out;
+}
+
+@keyframes project-archive-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card-list.is-filtering {
+    animation: none;
+  }
+}

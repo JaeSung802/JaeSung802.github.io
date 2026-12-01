@@ -1,0 +1,46 @@
+// =============================================================================
+// About
+// =============================================================================
+
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.about {
+  padding-block: v.$section-padding;
+  // Warm Ivory(페이지 기본 배경)를 그대로 사용 — About은 섹션 리듬의 첫 "밝은" 구간
+  background: var(--color-bg);
+}
+
+// Narrative형 머리말 — 왼쪽 라인으로 "본문의 일부"처럼 편집형으로 배치(큰 장식 번호 없음)
+.about .section-head {
+  padding-left: 20px;
+  border-left: 3px solid var(--color-primary);
+}
+
+// about__intro(중복 소개 문장)를 제거해 이제 about__detail 하나만 남으므로 1열로 단순화.
+// max-width로 본문 줄 길이를 적당히 제한해 2열이었을 때와 비슷한 가독성을 유지한다.
+.about__body {
+  max-width: 720px;
+}
+
+// 상세 설명: 인트로보다 작고 행간이 넓어 읽기 편한 본문 톤.
+// 박스나 카드 없이도 위계가 보이도록, 첫 문장만 더 크고 진한 lede로 둬서 나머지 본문과
+// 구분한다(새 문장을 추가한 게 아니라 같은 텍스트에 타이포그래피 위계만 준 것).
+.about__detail {
+  p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--color-text-secondary);
+
+    &:not(:last-child) {
+      margin-bottom: 20px;
+    }
+
+    &:first-child {
+      font-size: 1.1875rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--color-ink);
+    }
+  }
+}

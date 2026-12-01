@@ -1,0 +1,139 @@
+// =============================================================================
+// Hero — 타이포그래피 중심 키비주얼. 좌측 소개문/우측 이미지로 나뉜 2단 구성 대신,
+// 이름을 화면 중심에 두고 여백을 넓게 쓰는 단일 중앙 정렬 구성으로 바꿨다. 삼성닷컴 작업
+// 화면은 더 이상 여기 두지 않고 바로 아래 Featured에서만 노출한다.
+// =============================================================================
+
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  padding-block: 72px 56px;
+  min-height: calc(100svh - #{v.$header-height});
+
+  @include m.respond-to(md) {
+    min-height: auto; // 모바일은 콘텐츠가 세로로 쌓이므로 강제 높이를 두지 않음
+    padding-block: 64px 48px;
+  }
+}
+
+.hero__grid {
+  display: flex;
+  justify-content: center;
+}
+
+// max-width는 여기 두지 않는다 — 이름(hero__name)이 한 줄로 넓게 펼쳐질 공간이 필요하고,
+// 좁게 읽혀야 하는 소개 문장(hero__tagline)에만 별도로 줄 길이를 제한한다.
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+// Hero의 유일한 큰 타이포 — 이름 자체가 첫 화면의 시각적 중심이 된다(헤더의 작은 이름과 달리
+// 여기서는 의도적으로 가장 크게). 줄바꿈이 필요하면 자연스럽게 두 줄로 내려가게 두고
+// 강제로 잘리거나 축소되지 않는다.
+.hero__name {
+  margin: 0;
+  font-size: clamp(2.75rem, 10vw, 7.25rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+// 이름 아래, 진입 애니메이션에서만 짧게 펼쳐지는 얇은 브라운 선. 순수 장식(aria-hidden)이라
+// 레이아웃에는 고정폭으로 항상 자리 잡고, 애니메이션 유무와 무관하게 공간을 차지한다.
+.hero__rule {
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin: 18px auto 0;
+  background: var(--color-primary);
+  transform-origin: center;
+}
+
+// 이름 바로 아래 이어지는 직무 — "WEB PUBLISHER"는 이미 대문자로 주어진 고유 표기라 그대로
+// 쓰되, 임의로 자간을 더 넓히거나 장식적인 트래킹 라벨처럼 꾸미지 않는다.
+.hero__role {
+  margin: 14px 0 0;
+  font-size: clamp(0.875rem, 2vw, 1.0625rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-primary);
+}
+
+// 한 문장으로 줄인 한국어 소개
+.hero__tagline {
+  margin: 28px 0 0;
+  font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 42ch;
+}
+
+// 소개 문장 바로 아래, 가깝게 이어지는 CTA
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+// 장식용 스크롤 안내 — 공간이 넉넉한 데스크톱에서만 노출
+.hero__scroll-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 1;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+
+  @include m.respond-to(md) {
+    display: none;
+  }
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 28px;
+  background: var(--color-border-strong);
+}
+
+// ── Hero 최초 진입 애니메이션 ───────────────────────────────
+// 이름과 CTA는 처음부터 바로 보이고(CTA는 첫 화면부터 클릭 가능해야 하므로 애니메이션
+// 대상에서 제외), scroll.js가 페이지 로드 1회 .hero에 is-intro-done을 추가하면
+// 밑줄(브라운 선) → 직무 → 소개 문장 순서로 약 0.6초 안에 한 번만 재생된다.
+// Progressive Enhancement: html.js가 없으면(JS 미실행/오류) 이 규칙 자체가 전혀 적용되지
+// 않아 밑줄·직무·소개 문장이 처음부터 100% 보이는 상태로 렌더링된다(링크도 즉시 사용 가능).
+html.js .hero__rule {
+  transform: scaleX(0);
+  transition: transform 260ms v.$ease-out;
+}
+
+html.js .hero__role,
+html.js .hero__tagline {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 220ms v.$ease-out, transform 220ms v.$ease-out;
+}
+
+html.js .hero.is-intro-done {
+  .hero__rule     { transform: scaleX(1); transition-delay: 0ms; }
+  .hero__role     { opacity: 1; transform: none; transition-delay: 220ms; }
+  .hero__tagline  { opacity: 1; transform: none; transition-delay: 380ms; }
+}

@@ -5,9 +5,15 @@
 @use '../abstracts/variables' as v;
 @use '../abstracts/mixins' as m;
 
-// body 스크롤 잠금
+// body 스크롤 잠금 + 모달이 열린 동안 맨 위로 이동 버튼을 숨김(레이아웃에는 영향 없이 투명 처리)
 body.is-modal-open {
   overflow: hidden;
+}
+
+body.is-modal-open .back-to-top {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 // 모달 래퍼 (fixed 전체 화면)
@@ -24,24 +30,37 @@ body.is-modal-open {
   }
 }
 
-// 반투명 배경 (클릭 시 닫힘)
+// 반투명 배경 (클릭 시 닫힘) — 열고 닫을 때 짧게 페이드
 .project-modal__dimmed {
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.5);
   cursor: pointer;
+  opacity: 0;
+  transition: opacity v.$motion-fast v.$ease-out;
+
+  .project-modal.is-open & {
+    opacity: 1;
+  }
 }
 
-// 모달 본문
+// 모달 본문 — 패딩은 header/body에서 각각 처리(header를 sticky로 고정하기 위함)
 .project-modal__content {
   position: relative;
   z-index: 1;
-  width: min(640px, calc(100vw - 40px));
-  max-height: calc(100dvh - 80px);
+  width: min(640px, calc(100vw - 32px)); // 모바일 좌우 최소 16px 여백
+  max-height: calc(100dvh - 32px);
   overflow-y: auto;
-  background: v.$color-bg;
+  background: var(--color-surface);
   border-radius: 14px;
-  padding: 40px;
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition: opacity v.$motion-base v.$ease-out, transform v.$motion-base v.$ease-out;
+
+  .project-modal.is-open & {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 
   // 프로그래밍 방식 focus 시 outline 제거 (닫기 버튼에서 처리)
   &:focus {
@@ -49,86 +68,446 @@ body.is-modal-open {
   }
 
   @include m.respond-to(sm) {
-    padding: 28px 20px;
     border-radius: 10px;
   }
 }
 
-// 닫기 버튼
+// 갤러리(project.gallery) 보유 프로젝트만 더 넓게 — 데스크톱에서 실제 캡처가 작아 보이지 않도록.
+// 모바일/태블릿은 이 규칙이 적용되지 않아 기존 calc(100vw - 32px) 제약이 그대로 유지된다.
+.project-modal--has-gallery .project-modal__content {
+  @media (min-width: 1024px) {
+    width: min(960px, calc(100vw - 32px));
+  }
+}
+
+// 스크롤해도 제목/닫기/이전·다음이 항상 보이는 sticky header. 흰 배경 + 하단 구분선으로 본문과 분리.
+// 높이는 고정값 없이 내용(긴 제목 등)에 따라 자동으로 늘어난다.
+.project-modal__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 14px 14px 0 0;
+
+  @include m.respond-to(sm) {
+    border-radius: 10px 10px 0 0;
+  }
+}
+
+// grid로 배치해 제목이 2줄이 되어도 닫기 버튼 영역(44px)을 절대 침범하지 않게 한다
+.project-modal__header-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 16px 12px 24px;
+
+  @include m.respond-to(sm) {
+    padding: 14px 12px 10px 16px;
+  }
+}
+
+.project-modal__heading {
+  min-width: 0; // flex 자식이 긴 제목 때문에 넘치지 않도록
+}
+
+// 긴 제목은 최대 2줄까지 허용(강제 말줄임 없음) — 헤더 높이는 콘텐츠에 맞춰 자동 결정
+.project-modal__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.35;
+}
+
+.project-modal__meta {
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.project-modal__body {
+  padding: 24px 24px calc(32px + env(safe-area-inset-bottom, 0px));
+
+  @include m.respond-to(sm) {
+    padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+// 닫기 버튼 — 시각 크기/터치 영역 모두 44×44px. 기본은 neutral, hover/focus에서만 Blue 강조
 .project-modal__close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 36px;
-  height: 36px;
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: none;
-  border: 1px solid v.$color-border;
-  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
   cursor: pointer;
-  transition: border-color 0.15s;
+  transition: border-color v.$motion-fast v.$ease-out, color v.$motion-fast v.$ease-out;
 
-  // X 아이콘 (CSS로 구현)
+  // X 아이콘 — 버튼은 44px로 키우되 아이콘 자체는 과도하게 키우지 않음
   &::before,
   &::after {
     content: '';
     position: absolute;
     width: 14px;
     height: 1.5px;
-    background: v.$color-text;
+    background: var(--color-text);
   }
 
   &::before { transform: rotate(45deg); }
   &::after  { transform: rotate(-45deg); }
 
-  &:hover {
-    border-color: v.$color-text;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: var(--color-primary);
+
+      &::before,
+      &::after {
+        background: var(--color-primary);
+      }
+    }
   }
 
   &:focus-visible {
-    outline: 2px solid v.$color-primary;
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
 }
 
-// 회사명 (모달 제목 위 작은 레이블)
-.project-modal__company {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: v.$color-primary;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 6px;
+// Archive에서 열었을 때만 노출되는 이전/다음 탐색
+.project-modal__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 14px 24px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include m.respond-to(sm) {
+    padding: 0 12px 12px 16px;
+  }
 }
 
-// 모달 제목 (aria-labelledby 대상)
-.project-modal__title {
-  font-size: 1.375rem;
+.project-modal__nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 1.125rem;
+  line-height: 1;
+  color: var(--color-text);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color v.$motion-fast v.$ease-out, color v.$motion-fast v.$ease-out;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  // 색상뿐 아니라 opacity/cursor로도 비활성 상태를 구분
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+.project-modal__counter {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+
+  // 이전/다음 버튼이 비활성화돼 포커스를 잃을 때만 JS가 여기로 포커스를 옮김(평소엔 Tab 순서에 없음)
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// 프로젝트 썸네일/placeholder — 본문 상단에 크게 배치.
+// createThumbnail이 class="thumb project-modal__thumb thumb--placeholder ..."처럼 한 요소에
+// 클래스를 모두 합쳐서 반환하므로 자손 선택자(중첩)가 아니라 복합 선택자로 써야 매치된다.
+.project-modal__thumb {
+  margin-bottom: 24px;
+}
+
+.project-modal__thumb.thumb--placeholder,
+.project-modal__thumb.thumb--case-cover {
+  aspect-ratio: 16 / 9;
+}
+
+// project.caseCoverWide(현재 GRO6만 보유) — fillModal이 켜는 project-modal--wide-cover
+// 범위에서만 21:9 가로형 배너로 확대한다. 다른 caseCover 프로젝트가 생기면 위 16:9를 유지.
+.project-modal--wide-cover .project-modal__thumb.thumb--case-cover {
+  aspect-ratio: 21 / 9;
+  padding: 28px 32px;
+
+  .thumb__case-title {
+    font-size: 1.75rem;
+  }
+}
+
+// 케이스 커버(GRO6) 썸네일 바로 아래, 실제 캡처가 아님을 알리는 작은 안내 문구
+.project-modal__case-note {
+  margin-bottom: 24px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// 현재 공개 중인 사이트를 직접 캡처한 썸네일(project.thumbnail.isLiveCapture) 바로 아래 캡션.
+// 케이스 커버 안내문(위)과 같은 톤이지만 "실제 캡처가 아님"이 아니라 "지금 공개된 화면을
+// 직접 캡처했음"을 알리는 반대 의미라 별도 클래스로 분리했다.
+.project-modal__live-note {
+  margin-bottom: 24px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// project.gallery 보유 프로젝트(경복대학교)만 노출되는 페이지 탭 + 디바이스 선택 + 이미지.
+// 화살표형 이전/다음 버튼은 두지 않아 상단 project-modal__nav(프로젝트 전환)와 혼동되지 않게 한다.
+.project-modal__gallery {
+  margin-bottom: 24px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// project.galleryTitle 보유 프로젝트(현재 삼성닷컴·Galaxy Campus)에서만 노출되는 작은 안내 제목
+.project-modal__gallery-title {
+  font-size: 0.8125rem;
   font-weight: 700;
-  color: v.$color-text;
-  line-height: 1.35;
-  margin-bottom: 12px;
-  padding-right: 32px; // 닫기 버튼과 겹치지 않도록
+  color: var(--color-text-secondary);
+  margin-bottom: 10px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// 페이지 탭 — 가장 중요한 선택이라 Blue 밑줄 탭으로 강조(캡슐형 배경 없음)
+.project-modal__gallery-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 14px;
+}
+
+.project-modal__gallery-tab {
+  padding: 8px 2px 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color v.$motion-fast v.$ease-out, border-color v.$motion-fast v.$ease-out;
+
+  &[aria-selected='true'] {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not([aria-selected='true']) {
+      color: var(--color-text);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @include m.respond-to(md) {
+    min-height: 44px;
+  }
+}
+
+// 디바이스 선택 — 페이지 탭보다 한 단계 낮은 중요도. 작은 segmented control 형태
+.project-modal__gallery-devices {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: 14px;
+  background: var(--color-bg-subtle);
+  border-radius: 8px;
+}
+
+.project-modal__gallery-device {
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color v.$motion-fast v.$ease-out, background-color v.$motion-fast v.$ease-out;
+
+  &[aria-pressed='true'] {
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not([aria-pressed='true']) {
+      color: var(--color-text);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @include m.respond-to(md) {
+    min-height: 44px;
+    padding-inline: 14px;
+  }
+}
+
+// 썸네일(데스크톱 랜드스케이프)과 모바일 캡처(세로)가 섞여도 레이아웃이 흔들리지 않도록
+// 고정 배경 + min/max-height를 두고, 이미지는 object-fit 없이 max-width/height로 중앙 정렬 스케일한다
+// (= 가로 이미지는 contain처럼 줄어들고, 세로 이미지는 max-height에 맞춰 축소되며 가운데 정렬된다).
+// 그림자 없이 얇은 border만 사용.
+.project-modal__gallery-viewport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(220px, 46vw, 420px);
+  max-height: 60vh;
+  padding: 16px;
+  // 모달 표면(Surface)이 이제 Sand라 같은 값이던 bg-blue-gray 대신 bg-subtle(Ivory)로
+  // 대비를 준다 — 실제 캡처·브랜드 로고는 원본 색 그대로, 뒤 배경만 바뀐다.
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+// has-gallery 모달이 1024px 이상에서 넓어질 때 viewport도 함께 키워 이미지가 모달의 주 콘텐츠처럼 보이게 함
+.project-modal--has-gallery .project-modal__gallery-viewport {
+  @media (min-width: 1024px) {
+    min-height: clamp(320px, 42vw, 560px);
+  }
+}
+
+.project-modal__gallery-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 180ms v.$ease-out;
+
+  &.is-visible {
+    opacity: 1;
+  }
+}
+
+.project-modal__gallery-caption {
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+// 현재 선택된 캡처를 새 탭으로 여는 보조 링크 — 하단 .project-modal__link(채워진 버튼 CTA)와
+// 혼동되지 않도록 배경 없는 작은 텍스트 링크로만 구성(다운로드 버튼 아님).
+.project-modal__gallery-original {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--color-primary-dark);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// project.galleryNote 보유 프로젝트 전용 — 공개 범위/저작권 안내. 경고창처럼 강조하지 않는 작은 note
+.project-modal__gallery-note {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--color-bg-subtle);
+  border-radius: 6px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  p {
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+
+    &:not(:last-child) {
+      margin-bottom: 4px;
+    }
+  }
 }
 
 // 요약 설명
 .project-modal__summary {
   font-size: 0.9375rem;
-  color: v.$color-text-secondary;
+  color: var(--color-text-secondary);
   line-height: 1.7;
   margin-bottom: 24px;
 }
 
-// 정보 테이블 (유형 / 역할 / 기술)
+// 정보 테이블(유형/역할/기술) — 모달 표면(Sand)과 대비되는 Ivory 배경 + 완화된 외곽선으로
+// "카드 속 카드"처럼 보이지 않게 단순화
 .project-modal__info {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 20px;
-  background: v.$color-bg-subtle;
-  border: 1px solid v.$color-border;
+  padding: 16px 20px;
+  background: var(--color-bg-subtle);
   border-radius: 8px;
   margin-bottom: 28px;
 
@@ -136,37 +515,59 @@ body.is-modal-open {
     display: flex;
     gap: 16px;
     align-items: baseline;
+
+    @include m.respond-to(sm) {
+      flex-direction: column;
+      gap: 4px;
+    }
   }
 
   dt {
     font-size: 0.75rem;
     font-weight: 700;
-    color: v.$color-text-secondary;
+    color: var(--color-text-secondary);
     min-width: 72px;
     flex-shrink: 0;
   }
 
   dd {
     font-size: 0.875rem;
-    color: v.$color-text;
+    color: var(--color-text);
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
+
+    // 기술 태그는 바깥 태그보다 소폭 축소
+    .tag {
+      padding: 2px 8px;
+      font-size: 0.6875rem;
+    }
   }
 }
 
-// 주요 업무 / 기여 포인트 공통
+// 주요 업무 / 기여 포인트 공통 — 제목 옆 짧은 Blue rule(번호 방식은 사용하지 않음)
 .project-modal__tasks,
 .project-modal__contribution {
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 
   h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-size: 0.8125rem;
     font-weight: 700;
-    color: v.$color-text-secondary;
+    color: var(--color-text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 10px;
+
+    &::before {
+      content: '';
+      width: 3px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--color-primary);
+    }
   }
 }
 
@@ -174,50 +575,98 @@ body.is-modal-open {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-left: 18px;
-  list-style: disc;
+  list-style: none;
 
   li {
+    position: relative;
+    padding-left: 16px;
     font-size: 0.9375rem;
-    color: v.$color-text;
+    color: var(--color-text);
     line-height: 1.6;
+
+    // bullet은 작은 Blue accent로 제한
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--color-primary);
+    }
   }
 }
 
+// 옅은 배경 + 왼쪽 border로 강조(실제 문구는 변경하지 않음)
 .project-modal__contribution p {
   font-size: 0.9375rem;
-  color: v.$color-text;
+  color: var(--color-text);
   line-height: 1.7;
+  padding: 16px 20px;
+  background: var(--color-bg-subtle);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 0 8px 8px 0;
 }
 
-// 사이트 바로가기 링크
-.project-modal__link {
+// 사이트 바로가기 링크 — url 단일 링크와 sites[] 복수 링크가 동일한 CTA 스타일을 공유
+.project-modal__link,
+.project-modal__sites a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 10px 20px;
   font-size: 0.875rem;
   font-weight: 600;
-  background: v.$color-primary;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   border-radius: 6px;
-  transition: background-color 0.15s;
+  transition: background-color v.$motion-fast v.$ease-out;
 
-  &:hover {
-    background: v.$color-primary-dark;
+  // URL 텍스트가 노출될 경우를 대비해 전역 keep-all을 재정의
+  overflow-wrap: anywhere;
+  word-break: normal;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--color-primary-dark);
+    }
   }
 
   &:focus-visible {
-    outline: 2px solid v.$color-primary;
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
+}
 
-  // URL 없는 프로젝트
+// 외부 링크 표시 아이콘 — 순수 장식(aria-hidden)
+.project-modal__link-icon {
+  font-size: 0.8125em;
+}
+
+.project-modal__link {
+  // sites[] 보유 프로젝트일 때 JS가 hidden 속성으로 숨김
+  &[hidden] {
+    display: none;
+  }
+
+  // URL 없는 프로젝트: 포커스 불가능한 안내 문구만 표시(tabindex 추가 없음)
   &.is-disabled {
-    background: v.$color-bg-subtle;
-    color: v.$color-text-secondary;
-    border: 1px solid v.$color-border;
+    background: var(--color-bg-subtle);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
     cursor: default;
     pointer-events: none;
+  }
+}
+
+// 사이트가 2개 이상인 프로젝트(예: 경복대 대표·입학 사이트)의 링크 목록
+.project-modal__sites {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &[hidden] {
+    display: none;
   }
 }

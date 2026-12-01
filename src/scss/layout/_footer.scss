@@ -1,0 +1,18 @@
+// =============================================================================
+// Site Footer
+// =============================================================================
+
+@use '../abstracts/variables' as v;
+
+// Contact(네이비)와 이어지되 더 짙은 톤 + 구분선으로 시각적으로 구분
+.site-footer {
+  background: var(--color-navy-soft);
+  border-top: 1px solid color-mix(in srgb, var(--color-text-invert) 12%, transparent);
+  padding-block: 28px;
+
+  p {
+    font-size: 0.8125rem;
+    color: var(--color-text-invert-secondary);
+    text-align: center;
+  }
+}

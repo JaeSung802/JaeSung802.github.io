@@ -1,0 +1,231 @@
+// =============================================================================
+// Site Header
+// =============================================================================
+
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color v.$motion-base v.$ease-out, border-color v.$motion-base v.$ease-out;
+
+  // header.js가 window.scrollY > 0일 때 부여. backdrop-filter 미지원 환경은
+  // @supports 밖의 불투명 var(--color-bg)가 그대로 유지되는 자연스러운 fallback.
+  &.is-scrolled {
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      background: var(--color-bg-translucent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+  }
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: v.$max-width;
+  margin-inline: auto;
+  padding-inline: 24px;
+  height: v.$header-height;
+
+  @include m.respond-to(md) {
+    height: v.$header-height-mobile;
+  }
+}
+
+.site-logo {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+
+  a {
+    color: var(--color-ink);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+// 참고 사이트처럼 "01About" 식 번호 표기. 장식 목적이라 aria-hidden 처리하고
+// 모바일에서는 정보 밀도를 낮추기 위해 숨긴다.
+.gnb__num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.04em;
+  margin-right: 4px;
+
+  @include m.respond-to(md) {
+    display: none;
+  }
+}
+
+.gnb__list a[aria-current='page'] .gnb__num {
+  color: var(--color-primary);
+}
+
+// 데스크톱 GNB
+.gnb {
+  @include m.respond-to(md) {
+    // .gnb는 display:flex인 .site-header__inner의 자식이라 position:fixed를 줘도
+    // 일부 브라우저에서 inset의 bottom:0가 높이를 뷰포트 끝까지 늘리지 못하고
+    // padding만큼의 낮은 높이로 계산되는 경우가 있었다(실제 브라우저 확인으로 발견 —
+    // 메뉴 패널 배경이 짧아서 목록 글자가 배경 없이 본문 위에 그대로 겹쳐 보였음).
+    // bottom 의존 대신 height를 직접 계산해 항상 뷰포트 끝까지 채우도록 고정한다.
+    position: fixed;
+    top: v.$header-height-mobile;
+    left: 0;
+    right: 0;
+    height: calc(100dvh - #{v.$header-height-mobile});
+    background: var(--color-surface);
+    overflow-y: auto;
+    padding: 32px 24px;
+    transform: translateY(-8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity v.$motion-fast v.$ease-out, transform v.$motion-fast v.$ease-out,
+      visibility v.$motion-fast;
+
+    .site-header.is-nav-open & {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+}
+
+.gnb__list {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+
+  @include m.respond-to(md) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  a {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    padding-block: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color v.$motion-fast v.$ease-out, border-color v.$motion-fast v.$ease-out;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--color-text);
+      }
+    }
+
+    &[aria-current='page'] {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+
+    @include m.respond-to(md) {
+      font-size: 1.125rem;
+    }
+  }
+
+  // Contact만 절제된 CTA 버튼 형태로 구분
+  .gnb__cta {
+    padding: 6px 16px;
+    border: 1.5px solid var(--color-border-strong);
+    border-radius: 100px;
+    color: var(--color-ink);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+    }
+
+    &[aria-current='page'] {
+      border-color: var(--color-primary);
+      border-bottom: 1.5px solid var(--color-primary);
+    }
+
+    @include m.respond-to(md) {
+      border-color: var(--color-border-strong);
+    }
+  }
+}
+
+// 모바일 메뉴 토글 버튼 (햄버거 → X)
+.nav-toggle {
+  display: none;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  @include m.respond-to(md) {
+    display: block;
+  }
+
+  span,
+  span::before,
+  span::after {
+    position: absolute;
+    left: 8px;
+    width: 24px;
+    height: 2px;
+    background: var(--color-ink);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  span {
+    top: 19px;
+
+    &::before {
+      content: '';
+      top: -7px;
+    }
+
+    &::after {
+      content: '';
+      top: 7px;
+    }
+  }
+
+  .site-header.is-nav-open & {
+    span {
+      background: transparent;
+
+      &::before {
+        top: 0;
+        transform: rotate(45deg);
+      }
+
+      &::after {
+        top: 0;
+        transform: rotate(-45deg);
+      }
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}

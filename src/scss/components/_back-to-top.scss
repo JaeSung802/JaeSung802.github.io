@@ -1,0 +1,52 @@
+// =============================================================================
+// Back to Top
+// =============================================================================
+
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.125rem;
+  color: var(--color-text-invert);
+  background: var(--color-navy);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color v.$motion-fast v.$ease-out, color v.$motion-fast v.$ease-out,
+    opacity v.$motion-fast v.$ease-out, visibility v.$motion-fast;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      // Dark 테마에서는 Primary가 밝은 톤으로 뒤집히므로 아이콘 색도 on-primary로 함께 바꿔야
+      // 대비가 유지된다(Light에서는 두 값이 똑같이 Ivory라 시각적으로는 변화가 없다).
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  // 모바일에서 다른 콘텐츠와 겹치지 않도록 여백 축소 + 우측 하단 고정 유지
+  @include m.respond-to(sm) {
+    right: 16px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+  }
+}
